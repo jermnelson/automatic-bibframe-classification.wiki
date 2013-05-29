@@ -8,8 +8,8 @@ Following a similar strategy as used by
 OCLC's (Hickey, O'Neill, Toves, 2002) in their experiments with classifying OCLC's
 MARC collection into FRBR Work entities, MARC21 records were classified as 
 either a new or an existing BIBFRAME Creative Work based on an author
-from the MARC 100 field accompanying with the title from the MARC 245 and related
-title fields. 
+from the MARC 100, 110, or 111 fields accompanyed with the title extracted from the 
+MARC 245's a and b subfields. 
 
 In the first iteration of the Redis Library Services Platform, a simple algorithm
 was used that after removing the most common English stop-words from the
@@ -21,32 +21,48 @@ MARC21 records with Anonymous as an author. Even with these problems, Creative W
 were only duplicated in less than .01 percent when ingested. 
 
 This proportion seemed low; however, for Colorado College's collection, exploration of
-the Redis datastore showed that for the most part, the simple decision tree approach 
+the Redis datastore showed that for the most part, the simple matching approach 
 was somewhat unsatisfactory in that many of the BIBFRAME Instances were not being 
-classified accurately with the correct Creative Work and that existed with too many 
+classified accurately with the correct Creative Work or that there were too many 
 duplicated Creative Works.  
 
-There exist other classification algorithms, primarily used in the machine learning 
-field, that seem like good candidates for improving the accuracy of the BIBFRAME 
-Creative Work identification and proper classification. One of these approaches is 
-based on using conditional probability approach called na&iuml;ve Bayes. In na&iuml;ve 
-Bayes's probability, the occurrence of pre-existing conditions impacts the probability of
-assigning a class to something like a MARC record. 
+In computer science's machine learning displine, there are other classification 
+algorithms, that seem like good candidates for improving the accuracy
+of the BIBFRAME Creative Work identification and proper classification.
+One of these approaches, based on using conditional probability, is called
+na&iuml;ve Bayes. In na&iuml;ve Bayes's probability, the occurrence of pre-existing
+conditions impacts the probability of assigning a class or category to 
+to information from a data source like a MARC record. 
 
-The general experimental approach taken in the paper was to select two Works with 
-multiple representations in different editions, translations, adaptations, and media
-and create a small sample of MARC records that represent those different facets,
-including Creative Works with no relation to the principle Creative Work. The Creative
-Works selected were Jane Austen's "Pride and Prejudice", and Herman Melville's 
-"Moby Dick". The "Pride and Prejudice" collection of MARC records numbered 19 MARC
-records while the "Moby Dick" collection numbered 22 MARC records, both collections were
-selected from Colorado College's MARC21 records. 
+The general experimental approach taken in the paper was to select two Works 
+with multiple representations in different editions, translations, adaptations,
+media, and then create a small sample of MARC records to represent those 
+different facets along with Creative Works that do not have a direct association
+to the principle Creative Work. The Creative Works selected were Jane Austen's 
+"Pride and Prejudice", and Herman Melville's  "Moby Dick". The "Pride and 
+Prejudice" collection of MARC records numbered 30 MARC21 records while the "Moby
+Dick" collection contained 20 MARC21 records. Both collections were selected 
+from Colorado College's catalog of MARC21 records. 
 
-Using the open-source Python module developed by Ed Summers called [pymarc][pymarc] 
-to parse each collection of MARC21 records,
-a list of terms was initially created that included the title and
-author. Each record was assigned either Truth value if it matched both the title and 
-author, with all of the MARC records providing a training set to the Naive Bayes
-Work Classifier. 
+Using the open-source Python module developed by Ed Summers called [pymarc][pymarc], 
+for each collection of MARC21 records a list of terms was generated for each MARC21 
+record that included the title and author.
+Each record was assigned a Boolean value based on if the record should be considered
+a member of the principle Creative Work. While the BIBFRAME Creative Work does differ
+from the FRBR Work as concieved in RDA, a record was assigned True if it matched both 
+the authorized title and author and if the RDA Carrier type for the record was matched
+to either a printed or electronic book. This list of Boolean True and False values 
+was manually generated for the two MARC21 records collections that provided a training 
+set to the n&iuml;ive Bayes Work Classifier. 
+
+Testing the n&iuml;ive Bayes Work Classifier involved both unit tests for individual 
+methods and functions in the code as well as higher level tests for seeing if the 
+Work Classifier properly classified an arbitary list of title/author terms as either
+being a member of the principle Creative Work's class or not. After testing with a
+version of n&iuml;ive Bayes Work Classifier using code snippets from a machine learning
+introductory text (Harrington, 2012), its results were then compared to an existing 
+Bayes python module that used Redis in its backend. Finally, adjustments were made in
+both the original custom code as well as in the general strategy training to improve
+the classification ability of the n&iumlive Bayes Work Classifier.  
 
 [pymarc]: https://github.com/edsu/pymarc
