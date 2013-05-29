@@ -1,0 +1,10 @@
+## References
+Hickey, T., O'Neill E., Toves, J., (2002) Experiments with the IFLA Functional 
+Requirements for Bibliographic Records (FRBR). *D-Lib Magazine* . 8(9), 1-2 
+[http://www.dlib.org/dlib/september02/hickey/09hickey.html](http://www.dlib.org/dlib/september02/hickey/09hickey.html)
+
+Miller, E., Ogbuji, U., Mueller, V., MacDougall, K., (2012). *Bibliographic Framework as a Web of Data:
+Linked Data Model and Supporting Services*. Washington D.C.: Library of Congress
+[http://www.loc.gov/marc/transition/pdf/marcld-report-11-21-2012.pdf](http://www.loc.gov/marc/transition/pdf/marcld-report-11-21-2012.pdf) 
+
+Wu, X., Vipin, K., Quinlan, J., Top 10 algorithms in data mining. 
