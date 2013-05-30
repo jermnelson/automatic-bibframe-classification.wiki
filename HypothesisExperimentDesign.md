@@ -1,23 +1,31 @@
 ## Hypothesis and Experiment Design
-To start development, a type of Agile software development, Test-Driven Development
-(TDD), was used in programming functional unit test that primarily tested the 
-programming logic of the na&#239;ve Bayes classifier. In TDD programming, the 
-unit test is created first and then the developer adds implementation code until
+The general hypothesis of this bibliographic systems experiment is that
+using a na&#239;ve Bayes algorithm improve the classification of 
+BIBFRAME Creative Works that originate from MARC21 records. 
+
+The experiments themselves are based on a type of Agile software development
+called Test-Driven Development or TDD. In TDD development, functional unit 
+tests are created that primarily tested the programming logic of the
+na&#239;ve Bayes classifier. In this type of programming, the unit test 
+is created first and then the developer incrementally adds implementation code until
 the unit test passes all of the tests. This approach worked well in first developing 
 the theory behind the na&#239;ve Bayes classifier and then creating the functional
-code to implement this theory in the [Aristotle Library Apps](https://github.com/jermnelson/aristotle-library-apps/) 
+code to implement this theory in the 
+[Aristotle Library Apps](https://github.com/jermnelson/aristotle-library-apps/) 
 project.
 
 For the na&#239;ve Bayes classifier, the unit tests used two MARC21 record  
 collections, the first being made up of MARC21 records *Pride and Prejudice* along 
-with other creative works either related to Jane Austen, or other mediums (primarily
-film and television shows) of *Pride and Prejudice* that had been exported
-from Colorado College's legacy ILS. Each of these MARC21 record collections provide
-a training set for the na&#239;ve Bayes classifier and as part of the design a truth 
-value was assigned to each record, **true** if the MARC21 record should be considered 
-an instance of Jane Austen's printed *Pride and Prejudice*, or false if the MARC21 record
-should not be considered as an instance of *Pride and Prejudice*. The following table 
-breaks down each of the Records in the *Pride and Prejudice* MARC21 record set:
+with other creative works including Creative Works that are related to Jane Austen, 
+or on other mediums (primarily film and television shows) of *Pride and Prejudice*
+that had been exported from Colorado College's legacy ILS. 
+
+Each of the two MARC21 record collections provide a training set for the
+na&#239;ve Bayes classifier code and as part of the design, a truth 
+value was assigned to each record based on if it was the primary Creative Work. 
+
+The following table  breaks down each of the Records in the 
+*Pride and Prejudice* MARC21 record set:
 
 <table>
  <thead>
@@ -265,130 +273,160 @@ breakdown of these MARC21 records is provide in the table below for *Moby Dick*:
   </tr>
  </thead>
  <tbody>
-<tr>
-  <td>b1373254</td>
-  <td>Ahab's wife, or, The star-gazer :a novel /</td>
-  <td>Naslund, Sena Jeter.</td>
-  <td>['gazer', 'novel', 'star', 'ahab', 'wife', 'naslund', 'sena', 'jeter']</td>
- </tr>
-<tr>
-  <td>b1069661</td>
-  <td>The corporeal self :allegories of the body in Melville and Hawthorne /</td>
-  <td>Cameron, Sharon.</td>
-  <td>['body', 'allegories', 'self', 'hawthorne', 'corporeal', 'melville']</td>
- </tr>
-<tr>
-  <td>.b10098951</td>
-  <td>Herman Melville's picture gallery :sources and types of the "pictorial" chapters of Moby-Dick /</td>
-  <td>Frank, Stuart M.</td>
-  <td>['picture', 'dick', 'chapters', 'gallery', 'sources', 'moby', 'melville', 'pictorial', 'herman', 'types']</td>
- </tr>
-<tr>
-  <td>.b10812301</td>
-  <td>Moby-Dick, or, The Whale /</td>
-  <td>Melville, Herman, 1819-1891.</td>
-  <td>['dick', 'whale', 'moby']</td>
- </tr>
-<tr>
-  <td>.b13411792</td>
-  <td>Moby Dick /</td>
-  <td>Melville, Herman, 1819-1891.</td>
-  <td>['dick', 'moby']</td>
- </tr>
-<tr>
-  <td>.b10726573</td>
-  <td>Moby Dick</td>
-  <td>None</td>
-  <td>['dick', 'moby']</td>
- </tr>
-<tr>
-  <td>.b15917745</td>
-  <td>Moby-Dick /</td>
-  <td>Melville, Herman, 1819-1891.</td>
-  <td>['dick', 'moby']</td>
- </tr>
-<tr>
-  <td>.b20219957</td>
-  <td>Moby Dick</td>
-  <td>None</td>
-  <td>['dick', 'moby']</td>
- </tr>
-<tr>
-  <td>.b14697944</td>
-  <td>Moby Dick, or, The whale /</td>
-  <td>Melville, Herman, 1819-1891.</td>
-  <td>['dick', 'whale', 'moby']</td>
- </tr>
-<tr>
-  <td>.b16413003</td>
-  <td>Moby Dick (1930): shooting script</td>
-  <td>Alexander, J. Grubb.</td>
-  <td>['dick', 'moby', 'shooting', '1930', 'script']</td>
- </tr>
-<tr>
-  <td>.b11772906</td>
-  <td>Moby-Dick:An authoritative text;</td>
-  <td>Melville, Herman, 1819-1891.</td>
-  <td>['authoritative', 'dick', 'moby', 'text']</td>
- </tr>
-<tr>
-  <td>.b11646755</td>
-  <td>Moby Dick and Calvinism :a world dismantled /</td>
-  <td>Herbert, T. Walter (Thomas Walter), 1938-</td>
-  <td>['dick', 'moby', 'calvinism', 'dismantled', 'world']</td>
- </tr>
-<tr>
-  <td>.b15608207</td>
-  <td>The Cambridge companion to Herman Melville /</td>
-  <td>None</td>
-  <td>['cambridge', 'herman', 'melville', 'companion']</td>
- </tr>
-<tr>
-  <td>.b12189492</td>
-  <td>Moby-Dick :Ishmael's mighty book /</td>
-  <td>McSweeney, Kerry, 1941-</td>
-  <td>['dick', 'moby', 'mighty', 'book', 'ishmael']</td>
- </tr>
- <tr>
-   <td>.b12119313</td>
+  <tr>
+   <td>b1373254</td>
+   <td>Ahab's wife, or, The star-gazer :a novel /</td>
+   <td>Naslund, Sena Jeter.</td>
+   <td>['ahab', 'gazer', 'jeter', 'naslund', 'novel', 'sena', 'star', 'wife']</td>
+   <td>False</td>
+  </tr>
+  <tr>
+   <td>b1069661</td>
+   <td>The corporeal self :allegories of the body in Melville and Hawthorne /</td>
+   <td>Cameron, Sharon.</td>
+   <td>['allegories', 'body', 'cameron', 'corporeal', 'hawthorne', 'melville', 'self', 'sharon']</td>
+   <td>False</td>
+  </tr>
+  <tr>
+   <td>b1009895</td>
+   <td>Herman Melville's picture gallery :sources and types of the "pictorial" chapters of Moby-Dick /</td>
+   <td>Frank, Stuart M.</td>
+   <td>['chapters', 'dick', 'frank', 'gallery', 'herman', 'm', 'melville', 'moby', 'pictorial', 'picture', 'sources', 'stuart', 'types']</td>
+   <td>False</td>
+  </tr>
+  <tr>
+   <td>b1081230</td>
+   <td>Moby-Dick, or, The Whale /</td>
+   <td>Melville, Herman, 1819-1891.</td>
+   <td>['1819', '1891', 'dick', 'herman', 'melville', 'moby', 'whale']</td>
+   <td>True</td>
+  </tr>
+  <tr>
+   <td>b1341179</td>
+   <td>Moby Dick /</td>
+   <td>Melville, Herman, 1819-1891.</td>
+   <td>['1819', '1891', 'dick', 'herman', 'melville', 'moby']</td>
+   <td>True</td>
+  </tr>
+  <tr>
+   <td>b1072657</td>
+   <td>Moby Dick</td>
+   <td/>
+   <td>['dick', 'moby']</td>
+   <td>False, record is VHS Video</td>
+  </tr>
+  <tr>
+   <td>b1591774</td>
+   <td>Moby-Dick /</td>
+   <td>Melville, Herman, 1819-1891.</td>
+   <td>['1819', '1891', 'dick', 'herman', 'melville', 'moby']</td>
+   <td>True</td>
+  </tr>
+  <tr>
+   <td>b2021995</td>
+   <td>Moby Dick</td>
+   <td/>
+   <td>['dick', 'moby']</td>
+   <td>False, record is DVD Video</td>
+  </tr>
+  <tr>
+    <td>b1469794</td>
+    <td>Moby Dick, or, The whale /</td>
+    <td>Melville, Herman, 1819-1891.</td>
+    <td>['1819', '1891', 'dick', 'herman', 'melville', 'moby', 'whale']</td>
+    <td>True</td>
+  </tr>
+  <tr>
+   <td>b1641300</td>
+   <td>Moby Dick (1930): shooting script</td>
+   <td>Alexander, J. Grubb.</td>
+   <td>['1930', 'alexander', 'dick', 'grubb', 'j', 'moby', 'script', 'shooting']</td>
+   <td>False</td>
+  </tr>
+  <tr>
+   <td>b1177290</td>
+   <td>Moby-Dick:An authoritative text;</td>
+   <td>Melville, Herman, 1819-1891.</td>
+   <td>['1819', '1891', 'authoritative', 'dick', 'herman', 'melville', 'moby', 'text']</td>
+   <td>True</td>
+  </tr>
+  <tr>
+   <td>b1164675</td>
+   <td>Moby Dick and Calvinism :a world dismantled /</td>
+   <td>Herbert, T. Walter (Thomas Walter), 1938-</td>
+   <td>['1938', 'calvinism', 'dick', 'dismantled', 'herbert', 'moby', 'thomas', 'walter', 'world']</td>
+   <td>False</td>
+  </tr>
+  <tr>
+   <td>b1560820</td>
+   <td>The Cambridge companion to Herman Melville /</td>
+   <td/>
+   <td>['cambridge', 'companion', 'herman', 'melville']</td>
+   <td>False</td>
+  </tr>
+  <tr>
+   <td>b1218949</td>
+   <td>Moby-Dick :Ishmael's mighty book /</td>
+   <td>McSweeney, Kerry, 1941-</td>
+   <td>['1941', 'book', 'dick', 'ishmael', 'kerry', 'mcsweeney', 'mighty', 'moby']</td>
+   <td>False</td>
+  </tr>
+  <tr>
+   <td>b1081230</td>
+   <td>Moby-Dick, or, The Whale /</td>
+   <td>Melville, Herman, 1819-1891.</td>
+   <td>['1819', '1891', 'dick', 'herman', 'melville', 'moby', 'whale']</td>
+   <td>True</td>
+  </tr>
+  <tr>
+   <td>b1211931</td>
    <td>Moby Dick :or, The Whale /</td>
    <td>Melville, Herman, 1819-1891.</td>
-   <td>['dick', 'whale', 'moby']</td>
- </tr>
- <tr>
-  <td>.b12681787</td>
-  <td>Moby Dick, or, The Whale /</td>
-  <td>Melville, Herman, 1819-1891.</td>
-  <td>['dick', 'whale', 'moby']</td>
- </tr>
- <tr>
-  <td>.b1134717x</td>
-  <td>Moby Dick;or, The whale,</td>
-  <td>Melville, Herman, 1819-1891.</td>
-  <td>['dick', 'whale', 'moby']</td>
- </tr>
- <tr>
-  <td>b1025218</td>
-  <td>Moby-Dick, or, The whale /</td>
-  <td>Melville, Herman, 1819-1891.</td>
-  <td>['dick', 'whale', 'moby','melville', 'herman', '1819', '1891']</td>
-  <td>True</td>
- </tr>
- <tr>
-  <td>b1469794</td>
-  <td>Moby Dick, or, The whale /</td>
-  <td>Melville, Herman, 1819-1891.</td>
-  <td>['dick', 'whale', 'moby', 'melville', 'herman', '1819', '1891']</td>
-  <td>True</td>
- </tr>
- <tr>
-  <td>b1182663</td>
-  <td>Moby Dick: the myth and the symbol;a study in folklore and literature.</td>
-  <td>Stanonik, Janez.</td>
-  <td>['literature', 'myth', 'symbol', 'dick', 'moby', 'folklore', 'study', 'stanonik',
-       'janez']</td>
-  <td>False</td>
- </tr>
+   <td>['1819', '1891', 'dick', 'herman', 'melville', 'moby', 'whale']</td>
+   <td>True</td>
+  </tr>
+  <tr>
+   <td>b1268178</td>
+   <td>Moby Dick, or, The Whale /</td>
+   <td>Melville, Herman, 1819-1891.</td>
+   <td>['1819', '1891', 'dick', 'herman', 'melville', 'moby', 'whale']</td>
+   <td>True</td>
+  </tr>
+  <tr>
+   <td>b1134717</td>
+   <td>Moby Dick;or, The whale,</td>
+   <td>Melville, Herman, 1819-1891.</td>
+   <td>['1819', '1891', 'dick', 'herman', 'melville', 'moby', 'whale']</td>
+   <td>True</td>
+  </tr>
+  <tr>
+   <td>b1025218</td>
+   <td>Moby-Dick, or, The whale /</td>
+   <td>Melville, Herman, 1819-1891.</td>
+   <td>['1819', '1891', 'dick', 'herman', 'melville', 'moby', 'whale']</td>
+   <td>True</td>
+  </tr>
+  <tr>
+   <td>b1469794</td>
+   <td>Moby Dick, or, The whale /</td>
+   <td>Melville, Herman, 1819-1891.</td>
+   <td>['1819', '1891', 'dick', 'herman', 'melville', 'moby', 'whale']</td>
+   <td>True</td>
+  </tr>
+  <tr>
+   <td>b2080343</td>
+   <td>Moby Dick Selections.</td>
+   <td>Melville, Herman, 1819-1891.</td>
+   <td>['1819', '1891', 'dick', 'herman', 'melville', 'moby', 'selections']</td>
+   <td>False</td>
+  </tr>
+  <tr>
+   <td>b1182663</td>
+   <td>Moby Dick: the myth and the symbol;a study in folklore and literature.</td>
+   <td>Stanonik, Janez.</td>
+   <td>['dick', 'folklore', 'janez', 'literature', 'moby', 'myth', 'stanonik', 'study', 'symbol']</td>
+   <td>False</td>
+  </tr>
  </tbody>
 </table>
 
