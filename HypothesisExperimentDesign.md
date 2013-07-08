@@ -1,11 +1,13 @@
 ## Hypothesis and Experiment Design
 The general hypothesis of this bibliographic systems experiment is that
-using a na&#239;ve Bayes algorithm improve the classification of 
-BIBFRAME Creative Works that originate from MARC21 records. 
+using a na&#239;ve Bayes algorithm would improve the classification of 
+BIBFRAME Creative Works that originate from MARC21 records over the simple matching
+method used in the first iteration of the Redis Library Services Platform's Creative
+Work classifier. 
 
 The experiments themselves are based on a type of Agile software development
 called Test-Driven Development or TDD. In TDD development, functional unit 
-tests are created that primarily tested the programming logic of the
+tests are created that primarily test the programming logic of the
 na&#239;ve Bayes classifier. In this type of programming, the unit test 
 is created first and then the developer incrementally adds implementation code until
 the unit test passes all of the tests. This approach worked well in first developing 
@@ -14,14 +16,8 @@ code to implement this theory in the
 [Aristotle Library Apps](https://github.com/jermnelson/aristotle-library-apps/) 
 project.
 
-For the na&#239;ve Bayes classifier, the unit tests used two MARC21 record  
-collections, the first being made up of MARC21 records *Pride and Prejudice* along 
-with other creative works including Creative Works that are related to Jane Austen, 
-or on other mediums (primarily film and television shows) of *Pride and Prejudice*
-that had been exported from Colorado College's legacy ILS. 
-
-Each of the two MARC21 record collections provide a training set for the
-na&#239;ve Bayes classifier code and as part of the design, a truth 
+Each of the two MARC21 record collection provide a training set for the
+na&#239;ve Bayes classifier, and as part of the design, a truth 
 value was assigned to each record based on if it was the primary Creative Work. 
 
 The following table  breaks down each of the Records in the 
@@ -34,7 +30,7 @@ The following table  breaks down each of the Records in the
    <th>Title</th>
    <th>Author</th>
    <th>Tokenized terms</th>
-   <th>Is *Pride and Prejudice*?</th>
+   <th>Is primary *Pride and Prejudice* Book?</th>
   </tr>
  </thead>
  <tbody>
@@ -42,42 +38,42 @@ The following table  breaks down each of the Records in the
    <td>b1629290</td>
    <td>Jane Austen's Pride and prejudice</td>
    <td>None</td>
-   <td>["jane", "austen", "pride", "prejudice"]</td>
+   <td>["jane", "austen", "pride", "prejudice", "bibframe.model.movingimage"]</td>
    <td>False, record is the DVD of the 2002 movie</td>
   </tr>
   <tr>
    <td>b2006265</td>
    <td>The matters at Mansfield, or, The Crawford affair /</td>
    <td>Bebris, Carrie.</td>
-   <td>["matters", "mansfield", "crawford", "affair", "bebris", "carrier"]</td>
+   <td>["matters", "mansfield", "crawford", "affair", "bebris", "carrier", "bibframe.model.book"]</td>
    <td>False</td>
   </tr>
   <tr>
    <td>b1276421</td>
    <td>Pride and prejudice /</td>
    <td>Austen, Jane, 1775-1817.</td>
-   <td>["austen", "jane", "pride", "prejudice", "1775", "1817"]</td>
+   <td>["austen", "jane", "pride", "prejudice", "1775", "1817", "bibframe.model.book"]</td>
    <td>True</td>
   </tr>
   <tr>
    <td>b1313597</td> 
    <td>Pride and prejudice /</td>
    <td>Austen, Jane, 1775-1817.</td>
-   <td>["austen", "jane", "pride", "prejudice", "1775", "1817"]</td>
+   <td>["austen", "jane", "pride", "prejudice", "1775", "1817", "bibframe.model.book"]</td>
    <td>True</td>
   </tr>
   <tr>
    <td>b1329008</td>
    <td>Pride and prejudice /</td>
    <td>Austen, Jane, 1775-1817.</td>
-   <td>["austen", "jane", "pride", "prejudice", "1775", "1817"]</td>
+   <td>["austen", "jane", "pride", "prejudice", "1775", "1817", "bibframe.model.book"]</td>
    <td>True</td>
   </tr>
   <tr>
    <td>b1143215</td>
    <td>Pride and prejudice /</td>
    <td>Austen, Jane, 1775-1817.</td>
-   <td>["austen", "jane", "pride", "prejudice", "1775", "1817"]</td>
+   <td>["austen", "jane", "pride", "prejudice", "1775", "1817", ]</td>
    <td>True</td>
   </tr>
   <tr>
@@ -260,7 +256,7 @@ The following table  breaks down each of the Records in the
 The second MARC21 record collection were
 records of Herman Meville's *Moby Dick* along with other records of Creative Works,
 either written by Herman Melville or MARC21 records of related works. A similar 
-breakdown of these MARC21 records is provide in the table below for *Moby Dick*:
+breakdown of these MARC21 records is provided in the table below for *Moby Dick*:
 
 <table>
  <thead>

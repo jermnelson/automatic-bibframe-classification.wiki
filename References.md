@@ -7,6 +7,6 @@ Requirements for Bibliographic Records (FRBR). *D-Lib Magazine* . 8(9), 1-2
 
 Miller, E., Ogbuji, U., Mueller, V., MacDougall, K., (2012). *Bibliographic Framework as a Web of Data:
 Linked Data Model and Supporting Services*. Washington D.C.: Library of Congress
-[http://www.loc.gov/marc/transition/pdf/marcld-report-11-21-2012.pdf](http://www.loc.gov/marc/transition/pdf/marcld-report-11-21-2012.pdf) 
-
-Wu, X., Vipin, K., Quinlan, J.,  (2008) Top 10 algorithms in data mining. *Knowledge Information Systems*. 14, 1-37.  
+[http://www.loc.gov/bibframe/pdf/marcld-report-11-21-2012.pdf](http://www.loc.gov/bibframe/pdf/marcld-report-11-21-2012.pdf)  
+ 
+W u, X., Vipin, K., Quinlan, J.,  (2008) Top 10 algorithms in data mining. *Knowledge Information Systems*. 14, 1-37.  

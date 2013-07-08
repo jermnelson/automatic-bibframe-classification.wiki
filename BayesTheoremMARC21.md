@@ -1,14 +1,14 @@
-## Baye's Theorem with MARC21 
+## Bayes' Theorem with MARC21 
 To understand the classification algorithm used in this experiment, a brief 
 introduction to probability theory and Baye's theorem will be useful.
 Bayesian probability is a type of conditional probability that
 allows for pre-existing conditions and logic to impact the calculation of the probability
 that a unknown instance or observation is in one class or another. This approach is contrasted 
 with frequency or classical probability where any pre-existing conditions are ignored
-and all calculations and conclusions are restricted to the data itself. Baye's theorem,
-also called Baye's rule or Baye's law, was first proposed by an 18th century English
+and all calculations and conclusions are restricted to the data itself. Bayes' theorem,
+also called Bayes' rule or Bayes' law, was first proposed by an 18th century English
 cleric named Thomas Bayes. The general equation for calculating these conditional probabilities
-about an unknown event using Baye's theorem is generally written as:
+about an unknown event using Bayes' theorem is generally written as:
 
 p(c|x,y) = p(x,y|c)p(c)/p(x,y)
 
@@ -17,13 +17,13 @@ and where p(x,y|c)p(c)/p(x,y) is the probability of observation
 x,y given the unknown instance multiplied by the probability of the unknown
 instance divided by the probability of the observation x,y. 
 
-For this paper, Baye's theorem was used to calculate the probabilities that an unknown
+For this paper, Bayes' theorem was used to calculate the probabilities that an unknown
 Creative Work is either an existing Creative Work (in testing Jane Austen's *Pride and Prejudice*
 and Herman Melville's *Moby Dick* were used) or a new Creative Work. This can be formalized
 as the probability that a Creative Work is an existing Creative Work given a title
 and author string from the MARC21 record. We would expect that most of the Creative Works in any
 particular collection of MARC21 bibliographic records would not match this probability for the
-creative work in question. So, for example, the Baye's theorem equation for 
+creative work in question. So, for example, the Bayes' theorem equation for 
 *Pride and Prejudice* would be as follows:
 
 p(c|x,y) is the probability that a Creative Work is *Pride and Prejudice* given a title of
