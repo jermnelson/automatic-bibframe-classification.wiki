@@ -1,7 +1,7 @@
 ## Introduction
 During the development of the Redis Library Services Platform, a new NoSQL
 bibliographic datastore and HTML5 app environment, information harvested from 
-Colorado College MARC21 records was used to populated a key-value store based 
+Colorado College MARC21 records was used to populate a key-value store based 
 upon the Library of Congress's LinkedData-based BIBFRAME model. The Redis Library
 Services Platform uses BIBFRAME (Bibframe.org, 2013) model to assist in  
 automatic classification of Creative Works in MARC21 records. The MARC21-to-BIBFRAME 
@@ -58,9 +58,9 @@ from the FRBR Work as conceived in RDA, a record was assigned True if it matched
 the authorized title and author and if the RDA Carrier type for the record was matched
 to either a printed or electronic book. This list of Boolean True and False values 
 was manually generated for the two MARC21 records collections that provided a training 
-set to the n&iuml;ive Bayes Work Classifier. 
+set to the n&iuml;ve Bayes Work Classifier. 
 
-Testing the n&iuml;ive Bayes Work Classifier involved both unit tests for individual 
+Testing the na&iuml;ve Bayes Work Classifier involved both unit tests for individual 
 methods and functions in the code as well as higher level tests for seeing if the 
 Work Classifier properly classified an arbitrary list of title/author terms as either
 being a member of the principle Creative Work's class or not. After testing with a

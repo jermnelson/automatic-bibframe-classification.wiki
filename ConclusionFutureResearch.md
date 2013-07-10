@@ -14,6 +14,12 @@ bibliographic records being produced by variety of corporate, governmental, and 
 Modern cataloging is not restricted to MARC21 and
 so the modern tool-set of the cataloger should be flexible as well.   
 
+Many of the problems this automatic classification of BIBFRAME duplicate Creative Works with
+na&iuml;ve Bayes has been addressed with the implementation of the MARC21 authority record and
+schema. Seeding the  na&iuml;ve Bayes with the truth values using MARC21 Authority recoreds as well
+as the Library of Congress' idloc Linked Data services is the next avenue for exploration in 
+the Redis Library Services Platform.
+
 Using na&iuml;ve Bayes is not restricted to MARC21. Preliminary results from classifying other
 non-MARC formats and schema, like MODS and RDF XML, are promising using the same computer 
 code in the Redis Library Services Platform. In this paper, two collections of MARC21 records
