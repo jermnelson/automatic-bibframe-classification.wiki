@@ -1,7 +1,7 @@
 ## Abstract
-This paper presents the experimental results for using the Na&iuml;ve Bayes 
-matching learning algorithm for classifying BIBFRAME Creative Works using MARC21
-bibliographic records augmented by Project Gutenberg RDF records. This classification
+This paper presents the experimental results of using the Na&iuml;ve Bayes 
+matching learning algorithm to classify BIBFRAME Creative Works from MARC21
+bibliographic record. This classification
 task is used in the development and testing of the Redis Library Services
 Platform. While the initial results are promising, further research is being
 conducted in improving the Na&iuml;ve Bayes classification process by integrating

@@ -2,17 +2,17 @@
 The new BIBFRAME Linked Data model, along with the Schema.org, MARC21
 Microdata, FRBR and more recently RDA, describe relationships between more 
 general bibliographic groupings of information about resources into a "Work" or
-"CreativeWork" along with more specific groupings related to a physical or 
+"Creative Work" along with more specific groupings related to a physical or 
 electronic instance or items. The reason for separating general and specific
 properties of resource is made in this report on representing MARC 
 data in the BIBFRAME model:
 
-   "In a web-scale world, it is imperative to be able to cite library data in 
-   a way that not only differentiates the conceptual work (a title and author)
-   from the physical details about that work's manifestation (page numbers, 
-   whether it has illustrations) but also clearly identifies entities involved
-   in the creation of a resource (authors, publishers) and the concepts
-   (subjects) associated with a resource." (Miller, et. al, 2012)
+    "In a web-scale world, it is imperative to be able to cite library data in 
+    a way that not only differentiates the conceptual work (a title and author)
+    from the physical details about that work's manifestation (page numbers, 
+    whether it has illustrations) but also clearly identifies entities involved
+    in the creation of a resource (authors, publishers) and the concepts
+    (subjects) associated with a resource." (Miller, et. al, 2012)
    
 In Linked Data RDF graph models, assertions about the relationships
 between objects are represented as subject-verb-object triples. 
