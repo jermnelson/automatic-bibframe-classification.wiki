@@ -1,8 +1,8 @@
 ## Introduction
 During the development of the Redis Library Services Platform, an open-source
 NoSQL bibliographic datastore and HTML5 app environment, information harvested from 
-Colorado College MARC21 records was used to populate a key-value store based 
-upon the Library of Congress's Linked Data-based BIBFRAME model. The Redis Library
+Colorado College MARC21 records was used to populate a Redis key-value store organized  
+with the Library of Congress's Linked Data-based BIBFRAME model. The Redis Library
 Services Platform uses the BIBFRAME (BIBFRAME.org, 2013) model to assist in  
 automatic classification of Creative Works extracted from MARC21 records. 
 The MARC21-to-BIBFRAME mapping is the most developed so far in the trial 
@@ -14,7 +14,7 @@ gray literature, datasets, blog posts, tweets, and other non-traditional objects
 either Creative Works or augmenting Annotations for   
 born-digital artifacts the modern library catalog.
 This paper explores the use of a type of machine learning technique in the catalog 
-tools in the Redis Library Services Platform.
+tools being actively in the Redis Library Services Platform.
 
 Following a similar strategy as used by 
 OCLC's (Hickey, O'Neill, Toves, 2002) in their experiments with classifying OCLC's
@@ -23,17 +23,18 @@ either a new or an existing BIBFRAME Creative Work based on author terms
 from the MARC 100, 110, or 111 fields accompanied with title terms extracted from the 
 MARC 245 field's a and b subfields. In addition, using a MARC21-to-BIBFRAME mapping for
 specific types of a BIBFRAME Creative Works, each MARC21 record was classified as
-either a BIBFRAME MovingImage or Book specific type of Creative Work. 
+either a BIBFRAME MovingImage or Book subclass of Creative Work. 
 
 The first iteration of the Redis Library Services Platform uses a simple algorithm, or
-a sequence of simple executable statements, to distinguish between different Creative 
-Works from information extracted from different record sources, including MARC21 records,
+sequence of simple executable statements, to distinguish between different Creative 
+Works with information extracted from different record sources, including MARC21 records,
 MODS records, and RDF metadata. In the first step of the algorithm, 
 the most common English words such as "a", "an", "the", also called stop-words, were removed 
 from the list made-up of the title and author terms.
 The second step was search the existing author and title
 terms and if those terms matched all of the author and title terms
-from the MARC record, the Creative Work was assumed to be the same.  
+from the MARC record and the Creative Work subclasses were the same, the 
+Creative Work was assumed to be identical.  
 This strategy had its problems,
 particularly in edge cases like the example of Rudyard Kipling's poem *If*, and for 
 MARC21 records with Anonymous as an author. Even with these problems, Creative Works
@@ -66,14 +67,16 @@ was manually generated for the two MARC21 records collections providing a traini
 dataset for the na&iuml;ve Bayes Work Classifier. 
 
 Unit tests for individual methods and functions in the na&iuml;ve Bayes Work Classifier
-code tested the if  Work Classifier properly classified an arbitrary list of
-title/author terms as either being a member
-of the principle Book. These tests allowed for testing various na&iuml;ve Bayes
-versions of na&iuml;ve Bayes Work Classifier based on code snippets from a machine learning
-introductory text (Harrington, 2012), its results were then compared to an existing 
-Bayes python module(Tinney, 2012) that uses Redis data-primitives for the computing the
-conditional probability that an arbitary MovingImage's or Book's author and title terms
-match the principle Book. Finally, adjustments were made in
-both the original custom code as well as in the general strategy training to improve
+code asserted if the specific Work Classifier code classified correctly an arbitrary list of
+title/author terms as being either the same Creative Work Book as the 
+of Book being tested. These tests allowed for various na&iuml;ve Bayes
+versions of na&iuml;ve Bayes Work Classifier including a version based on code snippets from a machine learning
+introductory text (Harrington, 2012) and existing 
+Bayes python module(Tunney, 2012) that uses Redis data-primitives for the computing the
+conditional probability that an arbitrary MovingImage's or Book's author and title terms
+match the principle Book. Further testing with more robust implementation of the 
+na&iuml;ve Bayes is scikit-learn(scikit-learn.org, 2013) was put off until the next iteration of the Redis 
+Library Services Platform. Finally, adjustments were made in
+both the original custom code as well as in the general strategy of improving the training collection
+in order to improve
 the classification ability of the na&iuml;ve Bayes Work Classifier.  
-

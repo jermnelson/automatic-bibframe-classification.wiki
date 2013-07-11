@@ -20,31 +20,11 @@ In the Redis Library Services Platform, triples are decomposed into
 a collection of keys that are associated by a key naming convention.
 An individual entity key in the entity's key collection directly supports 
 the triple statement either directly through its stored value, or through 
-an associated key to another BIBFRAME entity. These keys can then
-retrieve the textual properties of the entity or references to other either 
-internal to the platform or external and existing on the network, as would 
+an associated key to another BIBFRAME entity. These keys 
+retrieve the textual properties of the entity or references to other entities
+through internal redis keys or external URIs as would 
 be expected in a Linked Data platform. 
 
-For example, to represent the textual representation of Jane Austen's
-Pride and Prejudice, multiple Redis keys are grouped together based
-on the name and structure of the Redis key. If the base Pride and Prejudice 
-key is something like **bf:Book:456**, then other Redis keys can be associated
-to this Creative Work Book Class by following a pattern for other related Redis 
-keys like:
-
-**bf:Book:256:title**, **bf:Book:256:hasAnnotation**, and 
-**bf:Book:256:Instances**.  
-  
-In the BIBFRAME model, fields in MARC21 are mapped to specific types of Works, 
-like Article, Book, Newspaper, Serial, MusicalAudio, NonmusicalAudio, MovingImage,
-SoftwareOrMultimedia, StillImage, and ThreeDimensionalObject, along with  
-Instance, Annotation, and Authority classes and their properties. (BIBFRAME.org, 2013)
-This mapping is used as the basis for classifying resources as either a new 
-Creative Work or as already existing Creative Work. While there is disagreement 
-about the ability for BIBFRAME's CreativeWork to accurately conceive and record
-effectively all of the relationships between entities, 
-for the Redis Library Services Platform, the design was to use the BIBFRAME
-model as a guideline for establishing a Redis key naming structure.    
 This Redis key-naming structure allows for easy integration with other 
 Semantic Web standards and practices like RDF, while still storing and 
 publishing a collection of keys that are mapped to simple data structures 
@@ -61,3 +41,22 @@ paper, only the Text content model is used, although using Base64 or XML may
 be used in future classification, modeling, and bibliographic resource 
 management.  
 
+For example, to represent the textual representation of Jane Austen's
+Pride and Prejudice, multiple Redis keys are grouped together based
+on the name and structure of the Redis key. If the base Pride and Prejudice 
+key is something like **bf:Book:256**, then other Redis keys can be associated
+to this Creative Work Book Class by following a pattern for other related Redis 
+keys like:
+
+![Redis Library Services Platform - Redis BIBFRAME Key Structure](rlsp-overview.jpg) 
+  
+In the BIBFRAME model, fields in MARC21 are mapped to specific types of Works, 
+like Article, Book, Newspaper, Serial, MusicalAudio, NonmusicalAudio, MovingImage,
+SoftwareOrMultimedia, StillImage, and ThreeDimensionalObject, along with  
+Instance, Annotation, and Authority classes and their properties. (BIBFRAME.org, 2013)
+This mapping is used as the basis for classifying resources as either a new 
+Creative Work or as already existing Creative Work. While there is disagreement 
+about the ability for BIBFRAME's CreativeWork to accurately conceive and record
+effectively all of the relationships between entities, 
+for the Redis Library Services Platform, the design was to use the BIBFRAME
+model as a guideline for establishing one of many possible Redis key naming structure.    

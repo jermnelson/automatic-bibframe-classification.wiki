@@ -9,6 +9,8 @@ Miller, E., Ogbuji, U., Mueller, V., MacDougall, K., (2012). *Bibliographic Fram
 Linked Data Model and Supporting Services*. Washington D.C.: Library of Congress
 [http://www.loc.gov/bibframe/pdf/marcld-report-11-21-2012.pdf](http://www.loc.gov/bibframe/pdf/marcld-report-11-21-2012.pdf)  
 
+Nelson, J. (2013) *aristotle-library-apps* [https://github.com/jermnelson/aristotle-library-apps].
+
 Summers, E. (2013) *pymarc*. [https://github.com/edsu/pymarc](https://github.com/edsu/pymarc).
  
 Tunney, J. (2012) *redisbayes*. [https://github.com/jart/redisbayes](https://github.com/jart/redisbayes)
